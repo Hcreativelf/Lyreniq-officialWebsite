@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Lyreniq 是一款 Windows 乐器调音与音准分析工作台。实时查看音分与频谱，分析本地录音，播放参考音。">
+    <meta name="theme-color" content="#0c1210">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Lyreniq · 乐器调音与音准分析">
+    <meta property="og:description" content="从实时调音到录音复盘，所有音频分析都在你的电脑上完成。">
+    <title>Lyreniq · 乐器调音与音准分析</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./site.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <header class="site-header" id="top">
+      <div class="wrap header-inner">
+        <a class="wordmark" href="#top" aria-label="Lyreniq 首页">
+          <img src="./assets/mark.svg" width="35" height="35" alt="">
+          <span>Lyreniq</span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="#workbench">功能</a>
+          <a href="#local">本地运行</a>
+          <a href="#faq">常见问题</a>
+        </nav>
+        <a class="button header-action" href="#release">发布状态</a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">WINDOWS 10 / 11 · x64</p>
+            <h1 id="hero-title">听见音准<span>，</span><br><em>看见声音。</em></h1>
+            <p class="hero-description">乐器调音与音准分析工作台。实时查看音高偏差，复盘练习录音，播放参考音。</p>
+            <div class="actions">
+              <a class="button primary" href="#release">查看 Windows 版本</a>
+              <a class="button secondary" href="#workbench">探索功能</a>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <div class="app-frame">
+              <div class="app-bar" aria-hidden="true">
+                <span class="app-name"><img src="./assets/mark.svg" alt="" width="20" height="20">Lyreniq</span>
+                <span class="app-platform">Windows 桌面版</span>
+              </div>
+              <img class="app-shot" src="./assets/tuner.png" width="1440" height="900" alt="Lyreniq 实时调音界面，内置测试音显示 A4 及对应的音分、音高轨迹和频谱。" fetchpriority="high">
+            </div>
+            <figcaption class="shot-caption"><span>实时调音工作台</span><span>画面使用内置测试音</span></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <div class="spec-strip">
+        <dl class="wrap spec-grid">
+          <div><dt>分析对象</dt><dd>单音音高</dd></div>
+          <div><dt>文件格式</dt><dd>WAV · FLAC · MP3</dd></div>
+          <div><dt>参考音校准</dt><dd>A4 400–480 Hz</dd></div>
+        </dl>
+      </div>
+
+      <section id="workbench" class="wrap section" aria-labelledby="workbench-title">
+        <div class="section-heading">
+          <p class="eyebrow">工作台</p>
+          <h2 id="workbench-title">从调音到复盘。</h2>
+          <p>先听一个音，再看它随时间如何变化。</p>
+        </div>
+
+        <div class="workbench" data-workbench>
+          <div class="tab-list" aria-label="切换工作台截图" hidden>
+            <button id="tab-tuner" type="button" aria-controls="view-tuner">实时调音</button>
+            <button id="tab-analysis" type="button" aria-controls="view-analysis">文件分析</button>
+            <button id="tab-reference" type="button" aria-controls="view-reference">参考音</button>
+          </div>
+
+          <article id="view-tuner" class="workbench-panel">
+            <figure>
+              <img class="app-shot" src="./assets/tuner.png" width="1440" height="900" alt="内置 A4 测试音下的音分指针、六秒音高轨迹与对数频谱。" loading="lazy">
+              <figcaption>内置测试音 · 实时调音</figcaption>
+            </figure>
+            <div class="panel-copy">
+              <h3>看到每个音的偏差</h3>
+              <p>从麦克风、Windows 系统声音或内置测试音取样，在同一界面查看音名、频率和音分偏差。</p>
+              <ul class="feature-list">
+                <li>自动识别或锁定目标音</li>
+                <li>吉他、贝斯、尤克里里等乐器预设</li>
+                <li>最近 6 秒音高轨迹与对数频谱</li>
+              </ul>
+            </div>
+          </article>
+
+          <article id="view-analysis" class="workbench-panel">
+            <figure>
+              <img class="app-shot" src="./assets/analysis.png" width="1440" height="900" alt="文件分析界面显示测试录音的音高时间轴与音准统计。" loading="lazy">
+              <figcaption>合成测试录音 · 文件分析</figcaption>
+            </figure>
+            <div class="panel-copy">
+              <h3>回看一段练习</h3>
+              <p>导入本地录音，在音高时间轴上找到想细看的片段。缩放、平移或切换声道，再查看音准统计。</p>
+              <ul class="feature-list">
+                <li>支持 WAV、FLAC 和 MP3</li>
+                <li>查看有效音高覆盖率和有效帧准确率</li>
+                <li>导出逐帧分析结果与配置到 CSV</li>
+              </ul>
+            </div>
+          </article>
+
+          <article id="view-reference" class="workbench-panel">
+            <figure>
+              <img class="app-shot" src="./assets/reference.png" width="1440" height="900" alt="参考音界面显示音名选择、自定义频率入口、A4 频率和音量控制。" loading="lazy">
+              <figcaption>A4 参考音 · 参考音工作台</figcaption>
+            </figure>
+            <div class="panel-copy">
+              <h3>先听，再对照</h3>
+              <p>按音名或自定义频率播放参考音。按音名播放时，频率随全局 A4 校准一起调整。</p>
+              <ul class="feature-list">
+                <li>低默认音量与淡入淡出</li>
+                <li>监听和播放可能串音时提示</li>
+                <li>可暂停监听并继续播放参考音</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="local" class="local-section" aria-labelledby="local-title">
+        <div class="wrap local-grid">
+          <div class="local-copy">
+            <p class="eyebrow">离线与隐私</p>
+            <h2 id="local-title">录音留在你的电脑。</h2>
+            <p>实时监听和文件分析都在桌面应用内完成。使用 Lyreniq 无需注册账号或上传录音。</p>
+          </div>
+          <dl class="local-details">
+            <div><dt>本地音频</dt><dd>麦克风、系统声音和导入的录音均在本机分析。</dd></div>
+            <div><dt>本地偏好</dt><dd>主题、设备和检测偏好保存在电脑上。</dd></div>
+            <div><dt>本地导出</dt><dd>分析结果按你选择的路径保存为 CSV。</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="release" class="wrap section release-section" aria-labelledby="release-title">
+        <div class="release-card">
+          <div class="release-copy">
+            <p class="eyebrow">发布状态</p>
+            <h2 id="release-title">Lyreniq for Windows</h2>
+            <p>Windows 候选安装包已构建。当前处于发布前验收阶段，暂无公开下载。</p>
+          </div>
+          <dl class="release-details">
+            <div><dt>当前版本</dt><dd>v0.1.0-rc.1 <span class="release-label">候选版</span></dd></div>
+            <div><dt>目标系统</dt><dd>Windows 10 / 11 x64</dd></div>
+            <div><dt>候选安装包</dt><dd>NSIS（EXE）与 MSI</dd></div>
+            <div><dt>待验收</dt><dd>干净 Windows 环境、物理麦克风与设备拔插</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="faq" class="wrap faq-section" aria-labelledby="faq-title">
+        <h2 id="faq-title">常见问题</h2>
+        <div class="questions">
+          <details><summary>没有麦克风也能用吗？</summary><p>可以用内置测试音查看音高与频谱，也可以分析已保存的录音，或选择 Windows 系统声音作为输入。直接采集乐器发声需要麦克风或音频输入设备。</p></details>
+          <details><summary>可以分析和弦吗？</summary><p>当前版本面向单音。调音时请逐根拨弦或逐个发音，文件分析也适合以单音为主的录音。</p></details>
+          <details><summary>网页能直接调音吗？</summary><p>这里是 Lyreniq 的产品官网。实时调音、文件分析和参考音在 Windows 桌面应用中使用。</p></details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="wordmark" href="#top" aria-label="Lyreniq 首页">
+          <img src="./assets/mark.svg" width="35" height="35" alt="">
+          <span>Lyreniq</span>
+        </a>
+        <nav aria-label="页脚导航">
+          <a href="#release">发布状态</a>
+          <a href="https://github.com/Hcreativelf/Lyreniq-officialWebsite">官网 GitHub 仓库</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
