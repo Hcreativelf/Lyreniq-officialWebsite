@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "scripts/build.mjs"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,17 +29,16 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify static entry points
+      - name: Build localized pages
         run: |
-          test -s site/index.html
-          test -s site/styles.css
           node --check site/site.js
+          node scripts/build.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Package website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

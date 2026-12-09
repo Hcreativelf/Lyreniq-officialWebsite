@@ -1,6 +1,7 @@
 const tabList = document.querySelector("[data-workbench] .tab-list");
 const tabs = Array.from(tabList.querySelectorAll("button"));
 const panels = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+const forward = document.documentElement.dir === "rtl" ? -1 : 1;
 
 function selectTab(index, moveFocus = false) {
   tabs.forEach((tab, tabIndex) => {
@@ -26,10 +27,10 @@ tabs.forEach((tab, index) => {
     let next;
     switch (event.key) {
       case "ArrowRight":
-        next = (index + 1) % tabs.length;
+        next = (index + forward + tabs.length) % tabs.length;
         break;
       case "ArrowLeft":
-        next = (index + tabs.length - 1) % tabs.length;
+        next = (index - forward + tabs.length) % tabs.length;
         break;
       case "Home":
         next = 0;
@@ -47,3 +48,16 @@ tabs.forEach((tab, index) => {
 
 selectTab(0);
 tabList.hidden = false;
+
+const languagePicker = document.querySelector(".language-picker");
+languagePicker.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && languagePicker.open) {
+    languagePicker.open = false;
+    languagePicker.querySelector("summary").focus();
+  }
+});
+document.addEventListener("click", (event) => {
+  if (languagePicker.open && !languagePicker.contains(event.target)) {
+    languagePicker.open = false;
+  }
+});
