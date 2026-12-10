@@ -241,6 +241,7 @@ section[id] { scroll-margin-top: 2rem; }
 }
 
 .spec-strip { border-bottom: 1px solid var(--border); background: #101814; }
+.shot-caption a { color: var(--mint); text-decoration: underline; text-underline-offset: .2em; }
 .spec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .spec-grid div {

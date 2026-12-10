@@ -53,7 +53,11 @@ const pages = await Promise.all(languages.map(async (language) => {
     ].join("\n    "),
     languageMenu: `<nav class="language-options" aria-label="${escapeHtml(translations.languageLabel)}"><ul>\n              ${languageLinks.join("\n              ")}\n            </ul></nav>`,
   };
-  const values = { ...translations, lang: language.lang, dir: language.dir, languageName: language.name, base };
+  const values = {
+    ...translations, lang: language.lang, dir: language.dir, languageName: language.name, base,
+    pageUrl: new URL(language.path, siteUrl).href,
+    previewImage: new URL("assets/tuner.png", siteUrl).href,
+  };
   const html = template.replace(placeholder, (_, key) => {
     if (Object.hasOwn(snippets, key)) return snippets[key];
     const value = values[key];

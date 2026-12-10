@@ -8,6 +8,12 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{title}}">
     <meta property="og:description" content="{{description}}">
+    <meta property="og:url" content="{{pageUrl}}">
+    <meta property="og:image" content="{{previewImage}}">
+    <meta property="og:image:width" content="1440">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="{{tunerAlt}}">
+    <meta name="twitter:card" content="summary_large_image">
     <title>{{title}}</title>
     {{localeLinks}}
     <link rel="icon" type="image/svg+xml" href="{{base}}assets/mark.svg">
@@ -60,7 +66,7 @@
               </div>
               <img class="app-shot" src="{{base}}assets/tuner.png" width="1440" height="900" alt="{{tunerAlt}}" fetchpriority="high">
             </div>
-            <figcaption class="shot-caption"><span>{{tunerTab}}</span><span>{{heroCaption}}</span></figcaption>
+            <figcaption class="shot-caption"><span>{{heroCaption}}</span><a href="{{base}}assets/tuner.png">{{fullSize}}</a></figcaption>
           </figure>
         </div>
       </section>
@@ -90,7 +96,7 @@
           <article id="view-tuner" class="workbench-panel">
             <figure>
               <img class="app-shot" src="{{base}}assets/tuner.png" width="1440" height="900" alt="{{tunerAlt}}" loading="lazy">
-              <figcaption>{{tunerCaption}}</figcaption>
+              <figcaption class="shot-caption"><span>{{tunerCaption}}</span><a href="{{base}}assets/tuner.png">{{fullSize}}</a></figcaption>
             </figure>
             <div class="panel-copy">
               <h3>{{tunerTitle}}</h3>
@@ -106,7 +112,7 @@
           <article id="view-analysis" class="workbench-panel">
             <figure>
               <img class="app-shot" src="{{base}}assets/analysis.png" width="1440" height="900" alt="{{analysisAlt}}" loading="lazy">
-              <figcaption>{{analysisCaption}}</figcaption>
+              <figcaption class="shot-caption"><span>{{analysisCaption}}</span><a href="{{base}}assets/analysis.png">{{fullSize}}</a></figcaption>
             </figure>
             <div class="panel-copy">
               <h3>{{analysisTitle}}</h3>
@@ -122,7 +128,7 @@
           <article id="view-reference" class="workbench-panel">
             <figure>
               <img class="app-shot" src="{{base}}assets/reference.png" width="1440" height="900" alt="{{referenceAlt}}" loading="lazy">
-              <figcaption>{{referenceCaption}}</figcaption>
+              <figcaption class="shot-caption"><span>{{referenceCaption}}</span><a href="{{base}}assets/reference.png">{{fullSize}}</a></figcaption>
             </figure>
             <div class="panel-copy">
               <h3>{{referenceTitle}}</h3>
