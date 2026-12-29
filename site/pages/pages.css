@@ -1,0 +1,24 @@
+.page-header, .page-footer { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; padding:1rem max(1rem,calc((100vw - 72rem)/2)); border-bottom:1px solid var(--border); }
+.page-header>a { font-size:1.2rem; font-weight:700; }
+.page-header nav, .page-footer { display:flex; gap:1rem; color:var(--muted); }
+.page-wrap { width:min(100% - 2rem, 52rem); margin:clamp(2rem,7vw,5rem) auto; }
+.page-wrap h1 { font-size:clamp(2rem,7vw,4rem); line-height:1.12; margin:.35rem 0 1rem; }
+.page-wrap h2 { line-height:1.25; }
+.eyebrow { color:var(--mint); font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.lede { color:var(--muted); font-size:1.12rem; max-width:42rem; }
+.tuner-card, .desktop-callout, .guide-card { margin-block:2rem; padding:clamp(1rem,4vw,2rem); border:1px solid var(--border); border-radius:1rem; background:var(--surface); min-width:0; }
+.controls { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem; margin-top:.45rem; }
+.controls input { width:7rem; min-height:3rem; padding:.5rem; color:var(--text); background:var(--page); border:1px solid var(--border); border-radius:.5rem; font:inherit; }
+.controls button { cursor:pointer; }
+.controls button:disabled { opacity:.55; cursor:not-allowed; }
+.reading { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; align-items:center; margin-block:1.2rem; padding:1rem; border-block:1px solid var(--border); }
+.reading strong { grid-column:1/-1; font-size:clamp(3.2rem,14vw,6rem); line-height:1; color:var(--mint); }
+.reading span { color:var(--muted); font-variant-numeric:tabular-nums; }
+.privacy-note { color:var(--muted); }
+.error { color:#ffb4a9; font-weight:650; }
+.guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:1rem; }
+.guide-card h2 { margin-top:0; }
+.guide-card p { color:var(--muted); }
+.guide-card a, .page-wrap a { text-decoration:underline; text-decoration-color:#6e9d83; text-underline-offset:.18em; }
+.page-footer { border-block:1px solid var(--border); }
+@media(max-width:26rem) { .reading { grid-template-columns:1fr; } .reading strong { grid-column:auto; } .page-header { align-items:flex-start; } }

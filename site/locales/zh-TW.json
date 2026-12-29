@@ -15,7 +15,7 @@
   "heroLineOne": "聽見音準，",
   "heroLineTwo": "看見聲音。",
   "heroDescription": "樂器調音與音準分析工作台。即時查看音高偏差、回顧練習錄音，或播放參考音。",
-  "primaryAction": "查看 Windows 版本",
+  "primaryAction": "開啟線上調音器",
   "secondaryAction": "探索功能",
   "platformLabel": "Windows 桌面版",
   "heroCaption": "畫面使用內建測試音",
@@ -72,5 +72,9 @@
   "faqChordsQuestion": "可以分析和弦嗎？",
   "faqChordsAnswer": "目前版本一次偵測一個音高。調音時請逐一撥弦或發音，檔案分析也適合以單音為主的錄音。",
   "faqWebQuestion": "可以在網頁上調音嗎？",
-  "faqWebAnswer": "這裡是 Lyreniq 的產品官網。即時調音、檔案分析和參考音在 Windows 桌面應用程式中使用。"
+  "faqWebAnswer": "可以。開啟線上調音器並允許麥克風存取，音訊只會在瀏覽器本機處理。",
+  "tunerNav": "線上調音",
+  "privacyNav": "隱私政策",
+  "termsNav": "服務條款",
+  "guidesNav": "調音指南"
 }

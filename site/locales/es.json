@@ -15,7 +15,7 @@
   "heroLineOne": "Escucha la nota.",
   "heroLineTwo": "Mira el sonido.",
   "heroDescription": "Una herramienta de afinación y análisis de instrumentos. Comprueba la afinación en tiempo real, revisa una grabación o reproduce un tono de referencia.",
-  "primaryAction": "Ver versión para Windows",
+  "primaryAction": "Abrir el afinador web",
   "secondaryAction": "Explorar funciones",
   "platformLabel": "Aplicación para Windows",
   "heroCaption": "Tono de prueba integrado · Interfaz en chino",
@@ -72,5 +72,9 @@
   "faqChordsQuestion": "¿Puede analizar acordes?",
   "faqChordsAnswer": "Esta versión detecta una nota a la vez. Toca una sola nota o cuerda y usa grabaciones principalmente monofónicas.",
   "faqWebQuestion": "¿Puedo afinar en el navegador?",
-  "faqWebAnswer": "Este sitio presenta Lyreniq. La afinación, el análisis de archivos y los tonos de referencia se usan en la aplicación de escritorio para Windows."
+  "faqWebAnswer": "Sí. Abre el afinador web y permite el acceso al micrófono. El audio se procesa localmente en el navegador.",
+  "tunerNav": "Afinador web",
+  "privacyNav": "Privacidad",
+  "termsNav": "Términos",
+  "guidesNav": "Guías de afinación"
 }

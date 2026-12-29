@@ -1,0 +1,29 @@
+**Website publication draft · Effective date [TBD: effective date]**
+
+Lyreniq is operated by [TBD: legal name and applicable contact address of the operator]. The official website is [TBD: official domain]. For privacy inquiries, contact [TBD: privacy contact email].
+
+## Windows desktop application
+
+Lyreniq processes microphone input, the system audio you choose to monitor, and imported audio files on your computer. The desktop application makes no external network requests and works offline. It has no accounts, advertising SDKs, or telemetry. It does not upload audio, measurements, settings, or other user data.
+
+Live audio is read only when you choose a source and start listening; live tuning does not save an audio recording. The desktop app imports local audio for analysis and exports analysis results to a location you choose. Settings are stored in the operating system's application data directory. You can reset settings in Lyreniq, disable microphone access in system settings, and delete exported files yourself.
+
+Downloading an installer, visiting the website, and contacting support take place in your browser or communication tool. If you contact support by email, we use the information you choose to send to respond and help resolve your request. The retention period is [TBD: support correspondence retention period].
+
+## Website and web tuner
+
+When you visit the website, its hosting provider may process your IP address, access time, and request information to deliver and protect the site. The provider, processing location, and log retention period are [TBD: hosting provider, locations, and retention period].
+
+The web tuner processes microphone audio in your browser using WebAssembly and browser audio components after you grant permission. Microphone input and tuning results stay on your device. You can stop listening or revoke microphone access in browser site permissions. Audio is not uploaded or saved by the tuner.
+
+Website advertising is currently disabled. If advertising is enabled in the future, Google AdSense or another confirmed provider may use cookies, browser storage, or similar technologies to process advertising identifiers, IP addresses, browser information, and ad impression or click data for delivery, fraud prevention, and measurement. Ad providers will not receive tuning audio or analysis results. Before activation, the website will identify providers, purposes, retention periods, and privacy controls, including ways to give, decline, or withdraw consent where required. [How AdSense uses cookies](https://support.google.com/adsense/answer/7549925?hl=en)
+
+## Mobile application (planned)
+
+The mobile tuner is planned to process audio on-device and support basic tuning offline. The free edition may include native advertising SDKs. Once enabled, ad providers may process device or advertising identifiers, IP addresses, operating system and app versions, and ad interactions for delivery, measurement, and fraud prevention. SDKs will not receive tuning audio, files, or tuning results. The SDKs, data, recipients, regions, and retention periods will be listed in [TBD: store-specific third-party SDK and data processing disclosures].
+
+If an iOS edition uses tracking as defined by Apple, it will first request authorization through App Tracking Transparency. Ad privacy controls will be available where consent is required. The app will stop initializing advertising SDKs once it recognizes an ad-free entitlement. The distributing store handles payment and purchase restoration. Lyreniq uses the store's entitlement status to confirm ad-free access. [Apple User Privacy and Data Use](https://developer.apple.com/app-store/user-privacy-and-data-use/), [Google AdMob privacy options](https://developers.google.com/admob/android/privacy)
+
+## Privacy requests and policy updates
+
+Contact the privacy email above for questions or to exercise applicable rights, such as access, correction, deletion, and withdrawal of consent. You can manage access permissions in your browser or operating system. This policy will be updated to match the platforms and services actually in use. The published version will state its effective date.

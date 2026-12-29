@@ -11,9 +11,11 @@ node scripts/build.mjs
 python -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-构建脚本使用 Node.js 标准库。它将 `site/index.html` 模板和 `site/locales/` 文案生成为独立的静态页面，资源使用相对路径。根路径始终为英语，其他语言具有各自的路径，切换语言无需 JavaScript。新增语言时，在 `scripts/build.mjs` 注册语言并添加相应的翻译文件。构建会检查翻译字段。
+构建脚本使用 Node.js 标准库。它将首页模板和 `site/locales/` 文案生成为 11 种语言的静态页面，英文在根路径，其他语言在独立子目录，阿拉伯语保留 RTL。另生成 `/tuner/`、`/zh-cn/tuner/`、双语隐私与条款页，以及古筝、二胡和吉他双语调音指南。页面链接使用相对路径。
 
-仓库使用 GitHub Actions 作为 Pages 发布源。修改 `main` 中的网站源码、构建脚本或发布流程会触发部署，也可在 Actions 手动运行 [Deploy Lyreniq website](.github/workflows/pages.yml)。工作流仅发布构建产物 `dist/`。迁移到其他 Pages 域名时，更新构建脚本里的 `siteUrl`。
+Web 调音器仅从 `site/web-tuner/` 读取 M7 的三个 ES 模块、WASM 和第三方许可声明。`scripts/web-tuner.SHA256SUMS.txt` 固定这五个文件的 SHA-256；构建与 `node scripts/check-web-tuner.mjs` 都会拒绝哈希不一致。`node scripts/check-site.mjs` 检查生成页面、本地资源链接、canonical/hreflang 与 RTL。在线调音只在用户点击后请求麦克风，音频留在浏览器本机，广告位默认隐藏。
+
+仓库使用 GitHub Actions 作为 GitHub Pages 发布源。修改 `main` 中的网站源码、构建脚本、校验脚本或发布流程会触发构建和部署；工作流仅发布 `dist/`。构建时可用环境变量 `SITE_URL` 设置正式站点根 URL，供 canonical、hreflang 和分享预览使用，也可在 GitHub Actions 仓库变量中设置 `SITE_URL`。迁移托管平台或绑定独立域名前，应设置该值并完成对应托管账号与 DNS 配置；本仓库不含账号凭据。
 
 ## 内容维护
 

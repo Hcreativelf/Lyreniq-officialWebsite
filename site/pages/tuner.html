@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
+  {{hreflang}}
+  <link rel="stylesheet" href="{{root}}styles.css">
+  <link rel="stylesheet" href="{{root}}pages/pages.css">
+  <script type="module" src="{{root}}pages/tuner.js"></script>
+  <title>{{title}}</title>
+</head>
+<body data-language="{{lang}}">
+  <header class="page-header"><a href="{{root}}">Lyreniq</a><nav><a href="{{root}}guides/">{{guidesLink}}</a><a href="{{root}}privacy/">{{privacyLink}}</a><a href="{{root}}terms/">{{termsLink}}</a></nav></header>
+  <main class="page-wrap">
+    <p class="eyebrow">{{eyebrow}}</p><h1>{{title}}</h1><p class="lede">{{intro}}</p>
+    <section class="tuner-card" aria-labelledby="reading-label">
+      <label for="a4">{{a4Label}}</label>
+      <div class="controls"><input id="a4" type="number" min="400" max="480" step="0.1" value="440"><span>Hz</span><button id="start" class="button primary" type="button">{{start}}</button><button id="stop" class="button secondary" type="button" disabled>{{stop}}</button></div>
+      <p id="status" role="status" aria-live="polite">{{ready}}</p>
+      <div class="reading" aria-live="polite"><span id="reading-label">{{readingLabel}}</span><strong id="note">—</strong><span id="frequency">— Hz</span><span id="cents">— cents</span></div>
+      <p id="error" class="error" role="alert" hidden></p>
+      <p class="privacy-note">{{localNote}}</p>
+      <div class="ad-slot" hidden aria-hidden="true" data-ad-provider="" data-ad-unit=""></div>
+    </section>
+    <p><a href="{{root}}web-tuner/THIRD_PARTY_NOTICES.txt">{{notices}}</a></p>
+    <section class="desktop-callout"><h2>{{desktopTitle}}</h2><p>{{desktopCopy}}</p><a class="button secondary" href="{{root}}#release">{{desktopLink}}</a></section>
+  </main>
+  <footer class="page-footer"><a href="{{root}}privacy/">{{privacyLink}}</a><a href="{{root}}terms/">{{termsLink}}</a><a href="{{root}}guides/">{{guidesLink}}</a></footer>
+</body>
+</html>

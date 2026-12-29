@@ -15,7 +15,7 @@
   "heroLineOne": "Hör den Ton.",
   "heroLineTwo": "Sieh den Klang.",
   "heroDescription": "Ein Werkzeug zum Stimmen und Analysieren. Prüfe die Tonhöhe in Echtzeit, werte eine Aufnahme aus oder spiele einen Referenzton.",
-  "primaryAction": "Windows-Version ansehen",
+  "primaryAction": "Online-Stimmgerät öffnen",
   "secondaryAction": "Funktionen entdecken",
   "platformLabel": "Windows-Desktop-App",
   "heroCaption": "Integrierter Testton · Oberfläche auf Chinesisch",
@@ -72,5 +72,9 @@
   "faqChordsQuestion": "Kann es Akkorde analysieren?",
   "faqChordsAnswer": "Diese Version erkennt jeweils eine Tonhöhe. Spiele einzelne Noten oder Saiten und verwende überwiegend einstimmige Aufnahmen.",
   "faqWebQuestion": "Kann ich im Browser stimmen?",
-  "faqWebAnswer": "Diese Website stellt Lyreniq vor. Live-Stimmen, Dateianalyse und Referenztöne stehen in der Windows-Desktop-App zur Verfügung."
+  "faqWebAnswer": "Ja. Öffne das Online-Stimmgerät und erlaube den Mikrofonzugriff. Audio wird lokal im Browser verarbeitet.",
+  "tunerNav": "Online-Stimmgerät",
+  "privacyNav": "Datenschutz",
+  "termsNav": "Nutzungsbedingungen",
+  "guidesNav": "Stimmratgeber"
 }

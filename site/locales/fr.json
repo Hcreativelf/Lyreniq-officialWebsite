@@ -15,7 +15,7 @@
   "heroLineOne": "Écoutez la note.",
   "heroLineTwo": "Voyez le son.",
   "heroDescription": "Un outil d’accordage et d’analyse de la justesse. Vérifiez la hauteur en temps réel, réécoutez un enregistrement ou jouez une note de référence.",
-  "primaryAction": "Voir la version Windows",
+  "primaryAction": "Ouvrir l’accordeur web",
   "secondaryAction": "Découvrir les fonctions",
   "platformLabel": "Application Windows",
   "heroCaption": "Son de test intégré · Interface en chinois",
@@ -72,5 +72,9 @@
   "faqChordsQuestion": "Peut-il analyser des accords ?",
   "faqChordsAnswer": "Cette version détecte une seule hauteur à la fois. Jouez une note ou une corde à la fois et utilisez des enregistrements essentiellement monophoniques.",
   "faqWebQuestion": "Puis-je accorder dans le navigateur ?",
-  "faqWebAnswer": "Ce site présente Lyreniq. L’accordage, l’analyse et les notes de référence sont disponibles dans l’application de bureau Windows."
+  "faqWebAnswer": "Oui. Ouvrez l’accordeur web et autorisez le microphone. L’audio est traité localement dans le navigateur.",
+  "tunerNav": "Accordeur web",
+  "privacyNav": "Confidentialité",
+  "termsNav": "Conditions",
+  "guidesNav": "Guides d’accordage"
 }

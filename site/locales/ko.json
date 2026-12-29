@@ -15,7 +15,7 @@
   "heroLineOne": "음정을 듣고,",
   "heroLineTwo": "소리를 보세요.",
   "heroDescription": "악기 조율과 음정 분석을 위한 도구입니다. 음높이를 실시간으로 확인하고, 녹음을 살펴보고, 기준음을 재생하세요.",
-  "primaryAction": "Windows 버전 확인",
+  "primaryAction": "온라인 튜너 열기",
   "secondaryAction": "기능 살펴보기",
   "platformLabel": "Windows 데스크톱",
   "heroCaption": "내장 테스트음 · 중국어 앱 화면",
@@ -72,5 +72,9 @@
   "faqChordsQuestion": "화음을 분석할 수 있나요?",
   "faqChordsAnswer": "현재 버전은 한 번에 음높이 하나를 검출합니다. 음이나 현을 하나씩 연주하세요. 파일 분석에는 단음 위주의 녹음이 적합합니다.",
   "faqWebQuestion": "브라우저에서 조율할 수 있나요?",
-  "faqWebAnswer": "이 사이트는 Lyreniq를 소개합니다. 조율, 파일 분석, 기준음 재생은 Windows 데스크톱 앱에서 사용할 수 있습니다."
+  "faqWebAnswer": "가능합니다. 온라인 튜너를 열고 마이크 접근을 허용하세요. 오디오는 브라우저에서 로컬로 처리됩니다.",
+  "tunerNav": "온라인 튜너",
+  "privacyNav": "개인정보",
+  "termsNav": "이용 약관",
+  "guidesNav": "튜닝 가이드"
 }

@@ -15,7 +15,7 @@
   "heroLineOne": "Hear the pitch.",
   "heroLineTwo": "See the sound.",
   "heroDescription": "An instrument tuning and pitch analysis workbench. Check your pitch in real time, review a recording or play a reference tone.",
-  "primaryAction": "View Windows release",
+  "primaryAction": "Open the online tuner",
   "secondaryAction": "Explore features",
   "platformLabel": "Windows desktop",
   "heroCaption": "Built-in test tone · Chinese app interface",
@@ -72,5 +72,9 @@
   "faqChordsQuestion": "Can it analyse chords?",
   "faqChordsAnswer": "This version detects one pitch at a time. Play one note or string at a time and use recordings made up mainly of single notes.",
   "faqWebQuestion": "Can I tune in the browser?",
-  "faqWebAnswer": "This site introduces Lyreniq. Use live tuning, file analysis and reference tones in the Windows desktop app."
+  "faqWebAnswer": "Yes. Open the online tuner and allow microphone access. Audio is processed locally in your browser.",
+  "tunerNav": "Online tuner",
+  "privacyNav": "Privacy",
+  "termsNav": "Terms",
+  "guidesNav": "Tuning guides"
 }

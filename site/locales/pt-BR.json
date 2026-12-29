@@ -15,7 +15,7 @@
   "heroLineOne": "Ouça a nota.",
   "heroLineTwo": "Veja o som.",
   "heroDescription": "Uma ferramenta para afinar instrumentos e analisar a afinação. Confira a nota em tempo real, reveja uma gravação ou toque um tom de referência.",
-  "primaryAction": "Ver versão para Windows",
+  "primaryAction": "Abrir afinador online",
   "secondaryAction": "Explorar recursos",
   "platformLabel": "Aplicativo para Windows",
   "heroCaption": "Tom de teste integrado · Interface em chinês",
@@ -72,5 +72,9 @@
   "faqChordsQuestion": "O Lyreniq analisa acordes?",
   "faqChordsAnswer": "Esta versão detecta uma nota por vez. Toque uma nota ou corda por vez e use gravações compostas principalmente de notas isoladas.",
   "faqWebQuestion": "Posso afinar no navegador?",
-  "faqWebAnswer": "Este site apresenta o Lyreniq. Afinação ao vivo, análise de arquivos e tons de referência estão no aplicativo de desktop para Windows."
+  "faqWebAnswer": "Sim. Abra o afinador online e permita o acesso ao microfone. O áudio é processado localmente no navegador.",
+  "tunerNav": "Afinador online",
+  "privacyNav": "Privacidade",
+  "termsNav": "Termos",
+  "guidesNav": "Guias de afinação"
 }

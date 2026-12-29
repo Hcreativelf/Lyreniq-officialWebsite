@@ -15,7 +15,7 @@
   "heroLineOne": "音程を聴く。",
   "heroLineTwo": "音を目で見る。",
   "heroDescription": "楽器のチューニングと音程分析のためのツールです。音程をリアルタイムで確認し、録音を振り返り、基準音を再生できます。",
-  "primaryAction": "Windows 版の公開状況",
+  "primaryAction": "オンラインチューナーを開く",
   "secondaryAction": "機能を見る",
   "platformLabel": "Windows デスクトップ版",
   "heroCaption": "内蔵テスト音を使用 · 画面は中国語",
@@ -72,5 +72,9 @@
   "faqChordsQuestion": "和音を分析できますか？",
   "faqChordsAnswer": "現バージョンは一度に一つの音程を検出します。一音ずつ演奏するか、一弦ずつ鳴らしてください。分析には単音が中心の録音が適しています。",
   "faqWebQuestion": "ブラウザーで調律できますか？",
-  "faqWebAnswer": "このサイトは Lyreniq の紹介ページです。調律、ファイル分析、基準音の再生は Windows のデスクトップアプリで使えます。"
+  "faqWebAnswer": "はい。オンラインチューナーを開き、マイクへのアクセスを許可してください。音声はブラウザー内で処理されます。",
+  "tunerNav": "オンラインチューナー",
+  "privacyNav": "プライバシー",
+  "termsNav": "利用規約",
+  "guidesNav": "チューニングガイド"
 }

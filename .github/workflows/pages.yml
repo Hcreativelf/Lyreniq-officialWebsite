@@ -6,6 +6,8 @@ on:
     paths:
       - "site/**"
       - "scripts/build.mjs"
+      - "scripts/check-*.mjs"
+      - "scripts/web-tuner.SHA256SUMS.txt"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -25,9 +27,14 @@ jobs:
         with:
           persist-credentials: false
       - name: Build localized pages
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
         run: |
           node --check site/site.js
+          node --check site/pages/tuner.js
+          node scripts/check-web-tuner.mjs
           node scripts/build.mjs
+          node scripts/check-site.mjs
       - name: Package website
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
