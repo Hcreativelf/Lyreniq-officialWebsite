@@ -5,6 +5,9 @@ const source = new URL("../site/", import.meta.url);
 const output = new URL("../dist/", import.meta.url);
 const siteUrl = new URL(process.env.SITE_URL || "https://hcreativelf.github.io/Lyreniq-officialWebsite/");
 if (!siteUrl.pathname.endsWith("/")) siteUrl.pathname += "/";
+if (siteUrl.protocol !== "https:" || siteUrl.username || siteUrl.password || siteUrl.search || siteUrl.hash) {
+  throw new Error("SITE_URL must be an HTTPS base URL without credentials, query or fragment");
+}
 const webTunerSource = new URL("web-tuner/", source);
 const languages = [
   { lang: "en", name: "English" },
@@ -143,9 +146,9 @@ for (const [path, templateName, language, kind] of pageDefinitions) {
   const canonical = new URL(path, siteUrl).href;
   const alternatePath = path.startsWith("zh-cn/") ? path.slice("zh-cn/".length) : `zh-cn/${path}`;
   const alternate = new URL(alternatePath, siteUrl).href;
-  const alternateLang = language === "en" ? "zh-CN" : "en";
+  const home = language === "zh-CN" ? root + "zh-cn/" : root;
   const english = language === "en" ? canonical : alternate;
-  const values = { lang: language, root, canonical, hreflang: `<link rel="alternate" hreflang="en" href="${english}"><link rel="alternate" hreflang="zh-CN" href="${language === "zh-CN" ? canonical : alternate}"><link rel="alternate" hreflang="x-default" href="${english}">`, ...(pageBase[language] ?? pageBase.en) };
+  const values = { lang: language, root, home, canonical, hreflang: `<link rel="alternate" hreflang="en" href="${english}"><link rel="alternate" hreflang="zh-CN" href="${language === "zh-CN" ? canonical : alternate}"><link rel="alternate" hreflang="x-default" href="${english}">`, ...(pageBase[language] ?? pageBase.en) };
   if (kind === "tuner") Object.assign(values, tunerCopy[language]);
   if (kind === "privacy" || kind === "terms") {
     values.title = legalTitles[language][kind];
@@ -154,7 +157,7 @@ for (const [path, templateName, language, kind] of pageDefinitions) {
   }
   if (kind === "guides") {
     Object.assign(values, guideData[language]);
-    values.guideCards = guideData[language].cards.map(([title, copy, reference]) => `<article class="guide-card"><h2>${escape(title)}</h2><p>${escape(copy)}</p><a href="${root}tuner/">${escape(values.tunerLink)}</a><p><a href="${reference}">${language === "zh-CN" ? "参考资料" : "Reference"}</a></p></article>`).join("\n");
+    values.guideCards = guideData[language].cards.map(([title, copy, reference]) => `<article class="guide-card"><h2>${escape(title)}</h2><p>${escape(copy)}</p><a href="${home}tuner/">${escape(values.tunerLink)}</a><p><a href="${reference}">${language === "zh-CN" ? "参考资料" : "Reference"}</a></p></article>`).join("\n");
   }
   html = html.replace(/\{\{([a-zA-Z][a-zA-Z0-9]*)\}\}/g, (_, key) => {
     if (typeof values[key] !== "string") throw new Error(`${path}: missing page value ${key}`);

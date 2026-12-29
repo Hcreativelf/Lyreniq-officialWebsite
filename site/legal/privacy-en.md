@@ -6,7 +6,7 @@ Lyreniq is operated by [TBD: legal name and applicable contact address of the op
 
 Lyreniq processes microphone input, the system audio you choose to monitor, and imported audio files on your computer. The desktop application makes no external network requests and works offline. It has no accounts, advertising SDKs, or telemetry. It does not upload audio, measurements, settings, or other user data.
 
-Live audio is read only when you choose a source and start listening; live tuning does not save an audio recording. The desktop app imports local audio for analysis and exports analysis results to a location you choose. Settings are stored in the operating system's application data directory. You can reset settings in Lyreniq, disable microphone access in system settings, and delete exported files yourself.
+Live audio is read only when you choose a source and start listening; live tuning does not save an audio recording. The desktop app imports local audio for analysis and exports analysis results to a location you choose. Settings and any offline activation code are stored in the operating system's application data directory. You can remove the code in Settings. You can reset settings in Lyreniq, disable microphone access in system settings, and delete exported files yourself.
 
 Downloading an installer, visiting the website, and contacting support take place in your browser or communication tool. If you contact support by email, we use the information you choose to send to respond and help resolve your request. The retention period is [TBD: support correspondence retention period].
 

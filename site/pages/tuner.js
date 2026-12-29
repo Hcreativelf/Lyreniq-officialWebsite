@@ -39,10 +39,12 @@ function showError(error) {
   clearReading();
 }
 async function stop() {
-  generation++;
+  const stopped = ++generation;
+  stopButton.disabled = true;
   const old = tuner;
   tuner = undefined;
   await old?.stop();
+  if (generation !== stopped) return;
   clearReading();
   status.textContent = document.documentElement.lang === "zh-CN" ? "已停止" : "Stopped";
   startButton.disabled = false;
@@ -88,4 +90,4 @@ startButton.addEventListener("click", async () => {
   }
 });
 stopButton.addEventListener("click", () => void stop());
-window.addEventListener("pagehide", () => { void stop(); }, { once: true });
+window.addEventListener("pagehide", () => { void stop(); });
