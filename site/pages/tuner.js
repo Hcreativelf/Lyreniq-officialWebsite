@@ -1,3 +1,4 @@
+import { instruments, frequency, note } from "./presets.mjs";
 const language = document.documentElement.lang === "zh-CN" ? "zh-CN" : "en";
 const words = language === "zh-CN" ? {
   listening: "正在监听…", noPitch: "未检测到稳定音高", lowConfidence: "音高置信度较低", detected: "已检测到音高",
@@ -20,10 +21,74 @@ const stopButton = byId("stop");
 const status = byId("status");
 let tuner;
 let generation = 0;
+const zh = language === "zh-CN";
+const instrument = byId("instrument");
+const tuning = byId("tuning");
+const target = byId("target");
+const calibration = byId("a4");
+const canvas = byId("trace");
+const ctx = canvas.getContext("2d");
+const samples = [];
+
+function plot(cents) {
+  if (cents === undefined) samples.length = 0;
+  else samples.push(cents);
+  if (samples.length > 120) samples.shift();
+  const { width, height } = canvas;
+  const mid = height / 2;
+  ctx.clearRect(0, 0, width, height);
+  ctx.fillStyle = "#50685e";
+  ctx.fillRect(0, mid, width, 2);
+  ctx.strokeStyle = "#abf2d8";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  let connected = false;
+  samples.forEach((value, i) => {
+    if (value === null) { connected = false; return; }
+    const x = width * (120 - samples.length + i) / 120;
+    const y = mid - Math.max(-1, Math.min(1, value / 50)) * (mid - 4);
+    if (connected) ctx.lineTo(x, y);
+    else ctx.moveTo(x, y);
+    connected = true;
+  });
+  ctx.stroke();
+}
+
+function refresh() {
+  const a4 = Number(calibration.value);
+  byId("reference").textContent = target.value && a4 >= 400 && a4 <= 480
+    ? note(+target.value) + " · " + frequency(+target.value, a4).toFixed(2) + " Hz" : "—";
+  clearReading();
+  plot();
+  if (tuner) status.textContent = words.listening;
+}
+function fillTargets() {
+  const notes = instruments[instrument.value]?.[2][tuning.value][2] ?? [];
+  target.replaceChildren(...notes.map(midi => new Option(note(midi), midi)));
+  target.disabled = !notes.length;
+  if (target.disabled) target.add(new Option("—", ""));
+  refresh();
+}
+function fillTunings() {
+  const modes = instruments[instrument.value]?.[2] ?? [];
+  tuning.replaceChildren(...modes.map((mode, i) => new Option(mode[+zh], i)));
+  tuning.disabled = !modes.length;
+  if (tuning.disabled) tuning.add(new Option("—", ""));
+  fillTargets();
+}
+for (const [key, item] of Object.entries(instruments)) instrument.add(new Option(item[+zh], key));
+const initial = new URLSearchParams(location.search).get("instrument");
+if (Object.hasOwn(instruments, initial)) instrument.value = initial;
+instrument.onchange = fillTunings;
+tuning.onchange = fillTargets;
+target.onchange = refresh;
+calibration.oninput = refresh;
+fillTunings();
+
 function clearReading() {
   byId("note").textContent = "—";
   byId("frequency").textContent = "— Hz";
-  byId("cents").textContent = "— cents";
+  byId("cents").textContent = zh ? "— 音分" : "— cents";
 }
 function showError(error) {
   const name = error?.name ?? "";
@@ -46,6 +111,7 @@ async function stop() {
   await old?.stop();
   if (generation !== stopped) return;
   clearReading();
+  plot();
   status.textContent = document.documentElement.lang === "zh-CN" ? "已停止" : "Stopped";
   startButton.disabled = false;
   stopButton.disabled = true;
@@ -60,6 +126,7 @@ startButton.addEventListener("click", async () => {
   }
   byId("error").hidden = true;
   clearReading();
+  plot();
   status.textContent = words.listening;
   startButton.disabled = true;
   stopButton.disabled = false;
@@ -70,12 +137,14 @@ startButton.addEventListener("click", async () => {
     if (mine !== generation) return;
     tuner = createTuner({ a4, onFrame: (frame) => {
       if (mine !== generation) return;
-      if (!frame.pitch) { status.textContent = words[frame.status] ?? words.noPitch; clearReading(); return; }
+      if (!frame.pitch) { plot(null); status.textContent = words[frame.status] ?? words.noPitch; clearReading(); return; }
       status.textContent = words.detected;
-      const names = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
-      byId("note").textContent = `${names[((frame.pitch.midi % 12) + 12) % 12]}${Math.floor(frame.pitch.midi / 12) - 1}`;
-      byId("frequency").textContent = `${frame.pitch.hz.toFixed(2)} Hz`;
-      byId("cents").textContent = `${frame.pitch.cents >= 0 ? "+" : ""}${frame.pitch.cents.toFixed(1)} cents`;
+      const { hz, midi } = frame.pitch;
+      const cents = target.value ? 1200 * Math.log2(hz / frequency(+target.value, a4)) : frame.pitch.cents;
+      byId("note").textContent = note(midi);
+      byId("frequency").textContent = `${hz.toFixed(2)} Hz`;
+      byId("cents").textContent = `${cents >= 0 ? "+" : ""}${cents.toFixed(1)} ${zh ? "音分" : "cents"}`;
+      plot(cents);
     }, onError: (error) => { if (mine === generation) { showError(error); void stop(); } } });
     const info = await tuner.start();
     if (mine !== generation) return;

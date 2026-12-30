@@ -1,3 +1,5 @@
+import { guides } from "./guides.mjs";
+import { instruments, note, frequency } from "../site/pages/presets.mjs";
 import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 
@@ -96,7 +98,7 @@ await Promise.all(
   ),
 );
 await mkdir(new URL("pages/", output), { recursive: true });
-await Promise.all(["pages.css", "tuner.js"].map((file) => cp(new URL(`pages/${file}`, source), new URL(`pages/${file}`, output))));
+await Promise.all(["pages.css", "tuner.js", "presets.mjs"].map((file) => cp(new URL(`pages/${file}`, source), new URL(`pages/${file}`, output))));
 await mkdir(new URL("web-tuner/", output), { recursive: true });
 await Promise.all(webTunerFiles.map((file) => cp(new URL(file, webTunerSource), new URL(`web-tuner/${file}`, output))));
 await Promise.all(pages.map(async ({ language, html }) => {
@@ -118,29 +120,51 @@ const pageBase = {
   "zh-CN": { tunerLink: "在线调音", privacyLink: "隐私政策", termsLink: "服务条款", guidesLink: "调音指南", homeLink: "首页" },
 };
 const tunerCopy = {
-  "en": { description: "Tune one note in your browser. Audio stays on your device.", title: "Online instrument tuner", eyebrow: "Local browser tuning", intro: "Allow microphone access to measure one note at a time. Audio is processed in this browser and is not uploaded or saved.", a4Label: "Concert A calibration", start: "Start listening", stop: "Stop", ready: "Microphone starts only after you choose Start listening.", readingLabel: "Detected note", localNote: "Audio is processed locally. No advertising scripts or analytics are loaded.", notices: "Third-party notices for the Web tuner", desktopTitle: "More ways to practise with Lyreniq", desktopCopy: "The Windows desktop app also offers system audio capture, local recording analysis, and extended Eastern tuning systems.", desktopLink: "Explore the desktop app" },
-  "zh-CN": { description: "在浏览器中逐个音调音，音频保留在你的设备上。", title: "在线乐器调音器", eyebrow: "浏览器本地调音", intro: "允许麦克风访问后，可逐个音测量音高。音频仅在当前浏览器本地处理，不会上传或保存。", a4Label: "标准音 A 校准", start: "开始监听", stop: "停止", ready: "点击“开始监听”后才会请求麦克风。", readingLabel: "检测音名", localNote: "音频在本地处理。本页不加载广告脚本或分析工具。", notices: "Web 调音器第三方许可声明", desktopTitle: "在 Lyreniq 中继续练习", desktopCopy: "Windows 桌面版还提供系统内录、本地录音分析和更多东方乐器律制。", desktopLink: "了解桌面版" },
+  "en": { description: "Tune one note in your browser. Audio stays on your device.", title: "Online instrument tuner", intro: "Allow microphone access to measure one note at a time. Audio is processed in this browser and is not uploaded or saved.", a4Label: "Concert A calibration", start: "Start listening", stop: "Stop", ready: "Microphone starts only after you choose Start listening.", readingLabel: "Detected note", localNote: "No advertising scripts or analytics are loaded.", notices: "Third-party notices for the Web tuner", desktopTitle: "More ways to practise with Lyreniq", desktopCopy: "The Windows desktop app also offers system audio capture, local recording analysis, and extended Eastern tuning systems.", desktopLink: "Explore the desktop app" },
+  "zh-CN": { description: "在浏览器中逐个音调音，音频保留在你的设备上。", title: "在线乐器调音器", intro: "允许麦克风访问后，可逐个音测量音高。音频仅在当前浏览器本地处理，不会上传或保存。", a4Label: "标准音 A 校准", start: "开始监听", stop: "停止", ready: "点击“开始监听”后才会请求麦克风。", readingLabel: "检测音名", localNote: "本页不加载广告脚本或分析工具。", notices: "Web 调音器第三方许可声明", desktopTitle: "在 Lyreniq 中继续练习", desktopCopy: "Windows 桌面版还提供系统内录、本地录音分析和更多东方乐器律制。", desktopLink: "了解桌面版" },
 };
 const legalTitles = { "en": { privacy: "Privacy Policy", terms: "Terms of Service" }, "zh-CN": { privacy: "隐私政策", terms: "服务条款" } };
-const guideData = {
-  "en": { title: "Instrument tuning guides", description: "Tuning references for guzheng, erhu and guitar.", intro: "Use these starting points, then tune by ear and instrument setup. Open the local browser tuner to check one string at a time.", cards: [
-    ["Guzheng · D major, 21 strings", "From string 21 to string 1, a common D pentatonic layout runs D2, E2, F♯2, A2, B2, then repeats by octave through D6. Check the maker's chart and intended register before moving bridges; setups can vary.", "https://orgs.wku.edu/cmc/documents/guzheng-tuning.pdf"],
-    ["Erhu · D and G keys", "The common open-string tuning stays D4 (inner) and A4 (outer). In D-key notation these are scale degrees 1 and 5; in G-key notation they are 5 and 2. The key changes the score relationship, not the usual open-string pitches.", "https://www.ariazli.com/jianpu-erhu-fingerboard.html"],
-    ["Guitar · Standard and Drop D", "Standard tuning from string 6 to 1: E2, A2, D3, G3, B3, E4. Drop D lowers string 6 to D2 while the other five stay the same.", "https://www.guitarworld.com/lessons/artist-lessons/joe-bonamassa-drop-d-blues-lesson"]
-  ] },
-  "zh-CN": { title: "乐器调音指南", description: "古筝、二胡与吉他定弦参考。", intro: "以下是常见起始定弦。请结合乐器状态、曲谱和听感复核；可打开本地在线调音器逐根检查。", cards: [
-    ["古筝 · D 调 21 弦", "常见 D 调五声音列从 21 弦到 1 弦为 D2、E2、升 F2、A2、B2，随后逐八度重复至 D6。移琴码前请核对琴厂弦序图和目标音区；不同型号与演奏方案可能不同。", "https://orgs.wku.edu/cmc/documents/guzheng-tuning.pdf"],
-    ["二胡 · D 调与 G 调曲目", "常见空弦仍为内弦 D4、外弦 A4。D 调简谱中分别为 1、5；G 调简谱中分别为 5、2。调名改变的是空弦在曲谱中的唱名关系，通常不改变空弦音高。", "https://www.ariazli.com/jianpu-erhu-fingerboard.html"],
-    ["吉他 · 标准调弦与 Drop D", "标准调弦从 6 弦到 1 弦为 E2、A2、D3、G3、B3、E4。Drop D 只将 6 弦降至 D2，其余五弦不变。", "https://www.guitarworld.com/lessons/artist-lessons/joe-bonamassa-drop-d-blues-lesson"]
-  ] },
-};
+function guidePage(slug, language, home) {
+  const zh = language === "zh-CN";
+  const i = Number(zh);
+  const template = instruments[slug];
+  const modes = template[2];
+  const name = template[i];
+  const tunings = modes.map(mode => mode[i]).join(" / ");
+  const title = zh ? name + "调音指南 · " + tunings : name + " tuning guide · " + tunings;
+  const [intro, first, second, question, answer] = guides[slug][i].map(escape);
+  const tables = modes.map(mode => {
+    const rows = mode[2].map(midi =>
+      `<tr><th scope="row">${note(midi)}</th><td>${frequency(midi).toFixed(2)}</td></tr>`
+    ).join("");
+    return `<table><caption>${escape(mode[i])}</caption>
+      <thead><tr><th scope="col">${zh ? "音名" : "Note"}</th><th scope="col">Hz</th></tr></thead>
+      <tbody>${rows}</tbody></table>`;
+  }).join("");
+  const link = `<a href="${home}guides/${slug}/">${escape(title)}</a>`;
+  const body = `<article>
+    <nav class="jump"><a href="${home}tuner/?instrument=${slug}">${zh ? "打开在线调音器" : "Open online tuner"}</a>
+    <a href="${home}#release">${zh ? "桌面版下载信息" : "Desktop download information"}</a></nav>
+    <h2>${zh ? "调音步骤" : "How to tune"}</h2><ol><li>${first}</li><li>${second}</li></ol>
+    <h2>${zh ? "标准音高与频率" : "Notes and frequencies"} · A4 = 440 Hz</h2>
+    <div class="tables">${tables}</div>
+    <h2>${zh ? "常见问题" : "FAQ"}</h2><h3>${question}</h3><p>${answer}</p>
+    <a href="${home}guides/">${zh ? "全部调音指南" : "All tuning guides"}</a>
+  </article>`;
+  return { title: escape(title), description: intro, intro, body, link };
+}
+
 const pageDefinitions = [
   ["tuner/", "tuner.html", "en", "tuner"], ["zh-cn/tuner/", "tuner.html", "zh-CN", "tuner"],
   ["privacy/", "privacy.html", "en", "privacy"], ["zh-cn/privacy/", "privacy.html", "zh-CN", "privacy"],
   ["terms/", "terms.html", "en", "terms"], ["zh-cn/terms/", "terms.html", "zh-CN", "terms"],
   ["guides/", "guides.html", "en", "guides"], ["zh-cn/guides/", "guides.html", "zh-CN", "guides"],
 ];
-for (const [path, templateName, language, kind] of pageDefinitions) {
+for (const slug of Object.keys(instruments)) {
+  pageDefinitions.push([`guides/${slug}/`, "guides.html", "en", "article", slug],
+    [`zh-cn/guides/${slug}/`, "guides.html", "zh-CN", "article", slug]);
+}
+for (const [path, templateName, language, kind, slug] of pageDefinitions) {
   let html = await readFile(new URL(`pages/${templateName}`, source), "utf8");
   const root = "../".repeat(path.split("/").filter(Boolean).length);
   const canonical = new URL(path, siteUrl).href;
@@ -149,16 +173,26 @@ for (const [path, templateName, language, kind] of pageDefinitions) {
   const home = language === "zh-CN" ? root + "zh-cn/" : root;
   const english = language === "en" ? canonical : alternate;
   const values = { lang: language, root, home, canonical, hreflang: `<link rel="alternate" hreflang="en" href="${english}"><link rel="alternate" hreflang="zh-CN" href="${language === "zh-CN" ? canonical : alternate}"><link rel="alternate" hreflang="x-default" href="${english}">`, ...(pageBase[language] ?? pageBase.en) };
-  if (kind === "tuner") Object.assign(values, tunerCopy[language]);
+  if (kind === "tuner") Object.assign(values, tunerCopy[language], language === "zh-CN" ? {
+    instrument: "乐器", tuning: "定调", target: "目标音", auto: "自动识别", trace: "音高轨迹 · 中线为准音，上下限 ±50 音分",
+  } : {
+    instrument: "Instrument", tuning: "Tuning", target: "Target", auto: "Chromatic", trace: "Pitch history · centre is in tune · ±50 cents",
+  });
   if (kind === "privacy" || kind === "terms") {
     values.title = legalTitles[language][kind];
     values.description = values.title;
     values.body = markdown(await readFile(new URL(`legal/${kind}-${language === "en" ? "en" : "zh-CN"}.md`, source), "utf8"));
   }
   if (kind === "guides") {
-    Object.assign(values, guideData[language]);
-    values.guideCards = guideData[language].cards.map(([title, copy, reference]) => `<article class="guide-card"><h2>${escape(title)}</h2><p>${escape(copy)}</p><a href="${home}tuner/">${escape(values.tunerLink)}</a><p><a href="${reference}">${language === "zh-CN" ? "参考资料" : "Reference"}</a></p></article>`).join("\n");
+    const zh = language === "zh-CN";
+    values.title = zh ? "乐器调音指南" : "Instrument tuning guides";
+    values.description = values.intro = zh ? "查阅十种乐器的定弦、频率表和调音步骤。" : "Find tuning steps and frequency charts for ten instruments.";
+    values.body = '<div class="guide-grid">' + Object.keys(instruments).map(key => {
+      const page = guidePage(key, language, home);
+      return `<article class="guide-card"><h2>${page.link}</h2><p>${page.intro}</p></article>`;
+    }).join("") + "</div>";
   }
+  if (kind === "article") Object.assign(values, guidePage(slug, language, home));
   html = html.replace(/\{\{([a-zA-Z][a-zA-Z0-9]*)\}\}/g, (_, key) => {
     if (typeof values[key] !== "string") throw new Error(`${path}: missing page value ${key}`);
     return values[key];
@@ -168,4 +202,10 @@ for (const [path, templateName, language, kind] of pageDefinitions) {
   await mkdir(folder, { recursive: true });
   await writeFile(new URL("index.html", folder), html);
 }
+const routes = [...languages.map(item => item.path), ...pageDefinitions.map(([path]) => path)];
+await writeFile(new URL("sitemap.xml", output),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes.map(path => `  <url><loc>${escape(new URL(path, siteUrl).href)}</loc></url>`).join("\n")}
+</urlset>`);
 console.log(`Built ${pages.length} languages in dist/ (English at the root).`);
